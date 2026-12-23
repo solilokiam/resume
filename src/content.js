@@ -1,20 +1,22 @@
-// All resume content lives here. The web page, the PDF and the Markdown version
-// are generated from it, so edit text in this file only.
+// The facts every language shares: names, dates, links and tools. The sentences
+// and labels are in text/, one file per language. The web page, the PDF and the
+// Markdown version are generated from both.
 // Dates are "YYYY-MM"; an `end` of null means "Now".
-const role = (company, title, start, end, sentences, tools) => ({
+const LANGUAGES = ["en", "es", "ca"]; // The first is the main one, at "/".
+
+const role = (company, title, start, end, tools) => ({
   id: company.toLowerCase().replace(/\s+/g, "-"),
   company,
-  title,
+  title, // Job titles stay in English. null means text/ translates it.
   start,
   end,
-  sentences,
   tools,
 });
-module.exports = {
+
+const facts = {
+  site: "https://resume.solilokiam.com",
   name: "Miquel Company Rodriguez",
   role: "Engineering Manager",
-  description:
-    "Engineering Manager with expertise in web development, cloud, and high-performing team leadership.",
   place: "Barcelona",
   email: "cv@solilokiam.com",
   links: [
@@ -25,102 +27,55 @@ module.exports = {
       "linkedin.com/in/miquel-company-rodriguez-53a40134",
     ],
   ],
-  profile: [
-    "Engineering Manager who still builds. Over 20 years of experience across startups and high-traffic products, from sites with 7.5M daily users to an AI software factory that takes a task from context to production. Hiring manager and conference speaker.",
-  ],
   jobs: [
-    role(
-      "Ukio",
-      "Engineering Manager",
-      "2025-11",
-      null,
-      [
-        "Lead a team of four developers responsible for guest operations and guest experience. Hiring manager for several roles.",
-        "Built an AI software factory that handles the whole cycle: gathering task context, coding, QA, deployment and monitoring. It also fixes bugs found in logs and Sentry, and manages feature flags.",
-        "Set up how the team works with AI day to day.",
-        "Delivered a new mobile app for the operations team and an inventory module for the backoffice.",
-      ],
-      ["Expo", "React Native", "Elixir", "Phoenix", "Next.js"],
-    ),
-    role(
-      "Landbot",
-      "Engineering Manager",
-      "2022-10",
-      "2025-09",
-      [
-        "Moved the company from daily releases to continuous deployment with new CI/CD pipelines.",
-        "Led two teams, Platform and Product, with six developers. Hiring manager for several roles.",
-        "Established a company-wide observability culture, improving reliability and shortening feedback loops.",
-        "Improved documentation standards and streamlined decision-making.",
-      ],
-      ["React", "Python", "FastAPI", "GCP", "Terraform", "Kubernetes"],
-    ),
-    role(
-      "Tinybird",
-      "Frontend Developer",
-      "2022-02",
-      "2022-09",
-      [
-        "Developed new features to optimize query and endpoint performance through materialization.",
-        "Enhanced the online query editor with intelligent hints and clearer error highlighting, making it easier to use and quicker to debug.",
-      ],
-      ["React", "Redux", "ClickHouse", "GraphQL", "Ansible"],
-    ),
-    role(
-      "Kodify",
-      "Fullstack Team Lead",
-      "2015-10",
-      "2022-02",
-      [
-        "Led six developers on a platform with 7.5M daily users and 150M requests a day.",
-        "Led the migration of a high-traffic Symfony/jQuery website (porntube.com) to a modern Node.js/React platform.",
-        "Designed and implemented a high-throughput event logging system built on Node.js, AWS Kinesis, and Redshift to power internal analytics and reporting.",
-        "Rebuilt Blacked.com from a React SPA into an ISR-enabled Next.js application with GraphQL, improving scalability and performance.",
-      ],
-      [
-        "React",
-        "Redux",
-        "Next.js",
-        "GraphQL",
-        "Kinesis",
-        "Redshift",
-        "Kubernetes",
-      ],
-    ),
-    role(
-      "Chicplace",
-      "CTO",
-      "2014-04",
-      "2015-10",
-      [
-        "Led a team of four developers in refactoring and modernizing the platform’s codebase.",
-        "Improved the system architecture by introducing autoscaling and migrating services to AWS, significantly boosting performance and enabling the company’s market expansion into LATAM.",
-      ],
-      ["Symfony", "Vagrant", "Bootstrap"],
-    ),
-    role(
-      "Ofertix",
-      "Tech Lead",
-      "2010-06",
-      "2014-04",
-      [
-        "Developed backend and frontend for all of the company’s platforms (Ofertix.com, NiceAndCrazy.com, NiceAndCrazy.fr, Primeriti.es).",
-        "Also built supporting infrastructure, including a custom deployment system inspired by Capistrano and a Redis-based HTTP cache library for Symfony.",
-      ],
-      ["Symfony", "RabbitMQ", "Capistrano"],
-    ),
+    role("Ukio", "Engineering Manager", "2025-11", null, [
+      "Expo",
+      "React Native",
+      "Elixir",
+      "Phoenix",
+      "Next.js",
+    ]),
+    role("Landbot", "Engineering Manager", "2022-10", "2025-09", [
+      "React",
+      "Python",
+      "FastAPI",
+      "GCP",
+      "Terraform",
+      "Kubernetes",
+    ]),
+    role("Tinybird", "Frontend Developer", "2022-02", "2022-09", [
+      "React",
+      "Redux",
+      "ClickHouse",
+      "GraphQL",
+      "Ansible",
+    ]),
+    role("Kodify", "Fullstack Team Lead", "2015-10", "2022-02", [
+      "React",
+      "Redux",
+      "Next.js",
+      "GraphQL",
+      "Kinesis",
+      "Redshift",
+      "Kubernetes",
+    ]),
+    role("Chicplace", "CTO", "2014-04", "2015-10", [
+      "Symfony",
+      "Vagrant",
+      "Bootstrap",
+    ]),
+    role("Ofertix", "Tech Lead", "2010-06", "2014-04", [
+      "Symfony",
+      "RabbitMQ",
+      "Capistrano",
+    ]),
   ],
   side: [
-    role(
-      "La Liga Pirenaica",
-      "Jack of all trades",
-      "2025-05",
-      null,
-      [
-        "Organizing the first edition of a motorcycle event in the Pyrenees, planned for 300 to 500 riders. Covers the website, progress-tracking tools, logistics and participant communication.",
-      ],
-      ["Expo", "React Native", "Astro"],
-    ),
+    role("La Liga Pirenaica", null, "2025-05", null, [
+      "Expo",
+      "React Native",
+      "Astro",
+    ]),
   ],
   talks: [
     [
@@ -143,60 +98,101 @@ module.exports = {
     ["Symfony BCN Meetup", "Advanced Messaging using RabbitMQ"],
   ],
   education: [
-    ["Computer Science", "2000 - 2008", "Universitat Politècnica de Catalunya"],
-    ["Erasmus Grant", "2005", "Teknillinen korkeakoulu"],
-  ],
-  languages: [
-    ["Spanish", "Native"],
-    ["Catalan", "Native"],
-    ["English", "Fluent"],
+    ["2000 - 2008", "Universitat Politècnica de Catalunya"],
+    ["2005", "Teknillinen korkeakoulu"],
   ],
   skills: [
     [
-      "Frontend",
-      [
-        "React",
-        "React Native",
-        "Expo",
-        "Next.js",
-        "Redux",
-        "GraphQL",
-        "Apollo",
-        "Styled Components",
-        "Scss",
-        "Tailwind CSS",
-      ],
+      "React",
+      "React Native",
+      "Expo",
+      "Next.js",
+      "Redux",
+      "GraphQL",
+      "Apollo",
+      "Styled Components",
+      "Scss",
+      "Tailwind CSS",
     ],
     [
-      "Backend",
-      [
-        "Node",
-        "TypeScript",
-        "Symfony",
-        "PHP",
-        "Python",
-        "FastAPI",
-        "Elixir",
-        "Phoenix",
-        "Redis",
-        "RabbitMQ",
-      ],
+      "Node",
+      "TypeScript",
+      "Symfony",
+      "PHP",
+      "Python",
+      "FastAPI",
+      "Elixir",
+      "Phoenix",
+      "Redis",
+      "RabbitMQ",
     ],
-    ["Testing", ["Jest", "PHPUnit", "Mockery", "Playwright", "Pytest"]],
+    ["Jest", "PHPUnit", "Mockery", "Playwright", "Pytest"],
     [
-      "Infrastructure",
-      [
-        "AWS",
-        "GCP",
-        "Vercel",
-        "Kubernetes",
-        "Terraform",
-        "Ansible",
-        "Sentry",
-        "MongoDB",
-        "MySQL",
-        "ClickHouse",
-      ],
+      "AWS",
+      "GCP",
+      "Vercel",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "Sentry",
+      "MongoDB",
+      "MySQL",
+      "ClickHouse",
     ],
   ],
 };
+
+// Fails the build when a translation lacks something the main language has.
+function assertSameShape(main, other, where) {
+  if (
+    typeof main !== typeof other ||
+    Array.isArray(main) !== Array.isArray(other)
+  ) {
+    throw new Error(`${where} is missing or has the wrong type`);
+  }
+  if (typeof main === "string") {
+    if (!other.trim()) throw new Error(`${where} is empty`);
+    return;
+  }
+  for (const key of new Set([...Object.keys(main), ...Object.keys(other)])) {
+    assertSameShape(main[key], other[key], `${where}.${key}`);
+  }
+}
+
+function content(lang) {
+  const text = require(`./text/${lang}.js`);
+  assertSameShape(
+    require(`./text/${LANGUAGES[0]}.js`),
+    text,
+    `text/${lang}.js`,
+  );
+  const translate = (r) => {
+    if (!text.sentences[r.id])
+      throw new Error(`text/${lang}.js has no sentences for ${r.id}`);
+    return {
+      ...r,
+      title: r.title ?? text.titles[r.id],
+      titleLang: r.title ? "en" : lang,
+      sentences: text.sentences[r.id],
+    };
+  };
+  return {
+    ...facts,
+    lang,
+    languages: LANGUAGES,
+    labels: text.labels,
+    description: text.description,
+    profile: text.profile,
+    jobs: facts.jobs.map(translate),
+    side: facts.side.map(translate),
+    education: facts.education.map(([when, where], i) => [
+      text.education[i],
+      when,
+      where,
+    ]),
+    spoken: text.spoken,
+    skills: facts.skills.map((tools, i) => [text.skills[i], tools]),
+  };
+}
+
+module.exports = { LANGUAGES, content };

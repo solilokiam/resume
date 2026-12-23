@@ -9,22 +9,29 @@ npm run build          # generate dist/ from src/ and public/
 npm run dev            # same, and rebuild on changes
 npm run lint           # biome check
 npm run format         # biome format --write
-npm run build -- --print   # also write dist/print.html, the source of resume.pdf
+npm run generate-pdf   # make the three resume.pdf files with Brave, then rebuild dist/
 ```
 
 There are no tests. Verify changes by building and opening `dist/index.html`,
-and `dist/print.html` when the PDF design or the content changes.
+and by looking at every `public/**/resume.pdf` after regenerating them.
 
 ## Architecture
 
-A static resume with no framework. `scripts/build.js` feeds `src/content.js` to
+A static resume with no framework, in English (at `/`), Spanish (`/es/`) and
+Catalan (`/ca/`). For each language `scripts/build.js` feeds `src/content.js` to
 three templates, each a function that returns a string:
 
 - `src/page.js` → `dist/index.html`, the dashboard (`style.css`, `app.js`)
-- `src/print.js` → `dist/print.html`, only with `--print`; printed by hand to `public/resume.pdf`
+- `src/print.js` → `dist/print.html`, only with `--print`; becomes `resume.pdf`
 - `src/markdown.js` → `dist/resume.md`, for AI agents
 
-All resume text lives in `src/content.js`. Never put it in a template.
+Dates, links and tools live in `src/content.js`; sentences and labels in
+`src/text/<language>.js`. Never put text in a template. Change all languages
+together: the build fails if their keys or list lengths differ. Job titles, talk
+titles and tools stay in English, marked with `lang="en"` where needed.
+
+`trailingSlash` in `vercel.json` matters: at `/es` the relative links would open
+the English PDF.
 
 ### Dashboard
 

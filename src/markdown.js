@@ -1,45 +1,46 @@
 // The plain text version, for AI agents and anyone who prefers text.
 const { dateText } = require("./format.js");
 
-const role = (r) => `### ${r.title}, ${r.company}
+const role = (c) => (r) =>
+  `### ${r.title}, ${r.company}
 
-${dateText(r.start)} to ${dateText(r.end)}
+${dateText(r.start, c.labels)} ${c.labels.to} ${dateText(r.end, c.labels)}
 
 ${r.sentences.map((s) => `- ${s}`).join("\n")}
 
-Tools: ${r.tools.join(", ")}
+${c.labels.tools}: ${r.tools.join(", ")}
 `;
 
 module.exports = (c) => `# ${c.name}
 
 ${c.role}, ${c.place}
 
-- Email: ${c.email}
+- ${c.labels.email}: ${c.email}
 ${c.links.map(([name, url]) => `- ${name}: ${url}`).join("\n")}
 
-## Profile
+## ${c.labels.profile}
 
 ${c.profile.join("\n\n")}
 
-## Experience
+## ${c.labels.experience}
 
-${c.jobs.map(role).join("\n")}
-## Side Projects
+${c.jobs.map(role(c)).join("\n")}
+## ${c.labels.sideProjects}
 
-${c.side.map(role).join("\n")}
-## Talks
+${c.side.map(role(c)).join("\n")}
+## ${c.labels.talks}
 
 ${c.talks.map(([event, title, url]) => `- ${title} (${event})${url ? `: ${url}` : ""}`).join("\n")}
 
-## Skills & Tools
+## ${c.labels.skills}
 
 ${c.skills.map(([group, tools]) => `- ${group}: ${tools.join(", ")}`).join("\n")}
 
-## Education
+## ${c.labels.education}
 
 ${c.education.map(([what, when, where]) => `- ${what}, ${where} (${when})`).join("\n")}
 
-## Languages
+## ${c.labels.spoken}
 
-${c.languages.map(([language, level]) => `- ${language}: ${level}`).join("\n")}
+${c.spoken.map(([language, level]) => `- ${language}: ${level}`).join("\n")}
 `;

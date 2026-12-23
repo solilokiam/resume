@@ -61,7 +61,7 @@ module.exports = (c) => {
 <section><h2>Experience</h2>${row(current, true)}${earlier.map((j) => row(j)).join("")}</section>
 <section><h2>Side Projects</h2>${c.side.map((p) => row(p)).join("")}</section>
 <div class="tiles">
-  <section class="talks"><h2>Talks</h2><ul>${c.talks.map(([event, title]) => `<li><strong>${escapeHtml(title)}</strong><br>${escapeHtml(event)}</li>`).join("")}</ul></section>
+  <section class="talks"><h2>Talks</h2><ul>${c.talks.map(([event, title, url]) => `<li><strong>${url ? `<a href="${url}">${escapeHtml(title)}</a>` : escapeHtml(title)}</strong><br>${escapeHtml(event)}</li>`).join("")}</ul></section>
   <section class="skills"><h2>Skills &amp; Tools</h2><dl>${c.skills.map(([group, tools]) => `<dt>${group}</dt><dd>${tools.map(escapeHtml).join(", ")}</dd>`).join("")}</dl></section>
   <div>
     <section><h2>Education</h2><ul>${c.education.map(([what, when, where]) => `<li><strong>${escapeHtml(what)}</strong><br>${escapeHtml(where)}<br>${when}</li>`).join("")}</ul></section>

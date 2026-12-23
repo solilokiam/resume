@@ -28,7 +28,7 @@ ${c.jobs.map(role).join("\n")}
 ${c.side.map(role).join("\n")}
 ## Talks
 
-${c.talks.map(([event, title]) => `- ${title} (${event})`).join("\n")}
+${c.talks.map(([event, title, url]) => `- ${title} (${event})${url ? `: ${url}` : ""}`).join("\n")}
 
 ## Skills & Tools
 

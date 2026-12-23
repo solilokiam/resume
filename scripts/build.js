@@ -1,5 +1,5 @@
 // Builds dist/ from src/ and public/. Pass --print to also write print.html,
-// which generatePdf.js turns into resume.pdf.
+// the page to save as resume.pdf from a browser.
 const fs = require("node:fs");
 const path = require("node:path");
 

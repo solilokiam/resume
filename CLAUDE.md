@@ -9,11 +9,11 @@ npm run build          # generate dist/ from src/ and public/
 npm run dev            # same, and rebuild on changes
 npm run lint           # biome check
 npm run format         # biome format --write
-npm run generate-pdf   # render public/resume.pdf, then rebuild dist/
+npm run build -- --print   # also write dist/print.html, the source of resume.pdf
 ```
 
 There are no tests. Verify changes by building and opening `dist/index.html`,
-and by looking at `public/resume.pdf` after regenerating it.
+and `dist/print.html` when the PDF design or the content changes.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ A static resume with no framework. `scripts/build.js` feeds `src/content.js` to
 three templates, each a function that returns a string:
 
 - `src/page.js` → `dist/index.html`, the dashboard (`style.css`, `app.js`)
-- `src/print.js` → `dist/print.html`, only with `--print`; becomes `resume.pdf`
+- `src/print.js` → `dist/print.html`, only with `--print`; printed by hand to `public/resume.pdf`
 - `src/markdown.js` → `dist/resume.md`, for AI agents
 
 All resume text lives in `src/content.js`. Never put it in a template.

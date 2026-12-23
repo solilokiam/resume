@@ -23,8 +23,10 @@ open dist/index.html
 
 ## PDF
 
-`npm run generate-pdf` renders `public/resume.pdf` with Puppeteer. Run it and
-commit the result after changing the content; the Vercel build does not.
+`public/resume.pdf` is a saved file; no build updates it. After changing the
+content, run `npm run build -- --print`, open `dist/print.html` in a browser and
+print it to `public/resume.pdf`: A4, with background graphics and without headers
+and footers.
 
 ## Deploying
 

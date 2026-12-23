@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# The Next.js plugin is still installed in the Netlify project settings and fails
+# without Next.js output. Remove this once it is uninstalled there.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 # Show the Markdown version in the browser instead of downloading it.
 [[headers]]
   for = "/resume.md"

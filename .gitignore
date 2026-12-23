@@ -18,5 +18,5 @@ yarn-error.log*
 # env files
 .env*
 
-# netlify
-.netlify
+# vercel
+.vercel

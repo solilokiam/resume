@@ -24,8 +24,8 @@ open dist/index.html
 ## PDF
 
 `npm run generate-pdf` renders `public/resume.pdf` with Puppeteer. Run it and
-commit the result after changing the content; the Netlify build does not.
+commit the result after changing the content; the Vercel build does not.
 
 ## Deploying
 
-Netlify builds with `npm run build` and publishes `dist/` (see `netlify.toml`).
+Vercel builds with `npm run build` and publishes `dist/` (see `vercel.json`).

@@ -24,6 +24,7 @@ const jsonLd = (c) => ({
     "@type": "Person",
     name: c.name,
     jobTitle: c.role,
+    email: `mailto:${c.email}`,
     description: c.description,
     address: { "@type": "PostalAddress", addressLocality: c.place },
     sameAs: c.links.map(([, url]) => url),
@@ -66,6 +67,7 @@ module.exports = (c) => {
   <div class="bio">${c.profile.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</div>
   <ul class="links">
     <li>${escapeHtml(c.place)}</li>
+    <li><a href="mailto:${c.email}">${c.email}</a></li>
     ${c.links.map(([name, url]) => `<li><a href="${url}">${name}</a></li>`).join("")}
     <li><a class="button" href="resume.pdf">Download PDF</a></li>
   </ul>

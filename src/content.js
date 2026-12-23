@@ -16,6 +16,7 @@ module.exports = {
   description:
     "Engineering Manager with expertise in web development, cloud, and high-performing team leadership.",
   place: "Barcelona",
+  email: "cv@solilokiam.com",
   links: [
     ["GitHub", "https://www.github.com/solilokiam", "github.com/solilokiam"],
     [

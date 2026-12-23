@@ -48,7 +48,7 @@ module.exports = (c) => {
 <header>
   <img src="miquelcompany.jpeg" alt="Portrait of ${escapeHtml(c.name)}">
   <div><h1>${escapeHtml(c.name)}</h1><p class="role">${escapeHtml(c.role)}</p>
-  <p class="contact"><span>${escapeHtml(c.place)}</span>${c.links.map(([, url, text]) => `<a href="${url}">${text}</a>`).join("")}</p></div>
+  <p class="contact"><span>${escapeHtml(c.place)}</span><a href="mailto:${c.email}">${c.email}</a>${c.links.map(([, url, text]) => `<a href="${url}">${text}</a>`).join("")}</p></div>
 </header>
 <main>
 <section class="profile">${c.profile.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</section>

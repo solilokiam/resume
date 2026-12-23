@@ -14,6 +14,7 @@ module.exports = (c) => `# ${c.name}
 
 ${c.role}, ${c.place}
 
+- Email: ${c.email}
 ${c.links.map(([name, url]) => `- ${name}: ${url}`).join("\n")}
 
 ## Profile

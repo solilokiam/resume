@@ -3,22 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
+    "build": "node scripts/build.js",
+    "dev": "node --watch-path=src --watch-path=public scripts/build.js",
     "lint": "biome check",
     "format": "biome format --write",
-    "generate-pdf": "node ./scripts/generatePdf.js"
-  },
-  "dependencies": {
-    "next": "15.5.2",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "generate-pdf": "node scripts/build.js --print && node scripts/generatePdf.js && npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
-    "@tailwindcss/postcss": "^4",
-    "puppeteer": "^24.19.0",
-    "tailwindcss": "^4"
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "puppeteer": "^24.19.0"
   }
 }

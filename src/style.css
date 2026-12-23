@@ -1,0 +1,593 @@
+@import url("fonts.css");
+
+:root {
+  --page: #e3e8e3;
+  --tile: #fbfcfa;
+  --ink: #0d1f19;
+  --muted: #4a5c54;
+  --accent: #004b39;
+  --green: #004b39;
+  --mint: #b5f2cd;
+  --yellow: #ffd23f;
+  --block: #c3d6ca;
+  --block-hover: #a5c3b1;
+  --selected: #004b39;
+  --on-selected: #b5f2cd;
+  --focus: #0a5cff;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #08110e;
+    --tile: #14231d;
+    --ink: #e8f1ec;
+    --muted: #a3b8ad;
+    --accent: #b5f2cd;
+    --block: #2d473b;
+    --block-hover: #3d5d4e;
+    --selected: #b5f2cd;
+    --on-selected: #00392b;
+    --focus: #8fb4ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip; /* tiles move past the edge while they spring */
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    450 1rem / 1.45 "Instrument Sans",
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+strong,
+dt {
+  font-weight: 650;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: var(--page);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Tiles */
+main {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0;
+  min-height: calc(100vh - 2.75rem);
+  max-width: 110rem;
+  margin: 0 auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "ab ab ab ab ex ex ex ex ex ta ta ta" "ca ca ca ca ca sk sk sk sk ba ba ba";
+}
+.tile {
+  border-radius: 1.1rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--tile);
+}
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.65rem;
+  font-size: 0.95rem;
+}
+
+/* About */
+.about {
+  grid-area: ab;
+  display: flex;
+  flex-direction: column;
+}
+.identity {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9.5rem) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: end;
+  margin-bottom: 1.1rem;
+}
+.identity img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 60% 20%;
+  border-radius: 0.7rem;
+}
+h1 {
+  font-size: clamp(1.75rem, 2.75vw, 2.7rem);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.role {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--accent);
+}
+.bio {
+  font-size: 0.95rem;
+}
+.bio p + p {
+  margin-top: 0.5rem;
+}
+.personal {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-weight: 600;
+}
+.button {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.45rem;
+  background: var(--selected);
+  color: var(--on-selected);
+  text-decoration: none;
+}
+.button:hover {
+  text-decoration: underline;
+}
+
+/* Experience */
+.experience {
+  grid-area: ex;
+  overflow: clip; /* text slides in from inside the tile */
+  padding: 1.4rem 1.9rem;
+  background: var(--green);
+  color: #fff;
+}
+.experience :focus-visible {
+  outline-color: var(--mint);
+  outline-offset: 6px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.3rem;
+}
+.tabbed .panel {
+  height: 100%;
+}
+.panel[hidden] {
+  height: 0;
+  content-visibility: hidden;
+}
+.tabbed .side-title {
+  display: none;
+}
+.dates {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(3rem, 5.6vw, 5.2rem);
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--mint);
+}
+#la-liga-pirenaica h3 {
+  font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+}
+.job-title {
+  margin-bottom: 1.1rem;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.work {
+  max-width: 38rem;
+}
+.work.short {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.work li + li {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #2f6d5c;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+.tools li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+/* Timeline */
+.career {
+  grid-area: ca;
+  display: flex;
+  flex-direction: column;
+}
+.track {
+  position: relative;
+  flex: 1;
+  min-height: 10.5rem;
+}
+.block {
+  position: absolute;
+  top: 0;
+  height: calc(100% - 3.8rem);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.45rem;
+  background: var(--block);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.block.thin {
+  justify-content: center;
+  padding: 0.4rem 0;
+}
+.block.thin span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.block:hover {
+  background: var(--block-hover);
+}
+/* Labels sit above the marker, which sits above the blocks. */
+.block span {
+  position: relative;
+  z-index: 2;
+}
+.block[aria-selected="true"] {
+  color: var(--on-selected);
+}
+.marker {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  height: calc(100% - 3.8rem);
+  border-radius: 0.45rem;
+  background: var(--selected);
+  pointer-events: none;
+}
+.marker.side {
+  top: calc(100% - 3.35rem);
+  height: 1.6rem;
+}
+.block.side {
+  top: auto;
+  bottom: 1.75rem;
+  height: 1.6rem;
+  padding: 0;
+  background: var(--yellow);
+}
+.block.side span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.6rem);
+  line-height: 1.6rem;
+  white-space: nowrap;
+  writing-mode: initial;
+  transform: none;
+}
+.block.side:hover span {
+  text-decoration: underline;
+}
+.block.side[aria-selected="true"] {
+  color: inherit;
+}
+.years span {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skills */
+.skills {
+  grid-area: sk;
+  font-size: 0.95rem;
+}
+.skills dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.9rem;
+}
+.skills dt {
+  padding-top: 0.12rem;
+}
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.3rem;
+}
+.skills li {
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.35rem;
+  color: var(--muted);
+}
+.skills .used {
+  background: var(--selected);
+  color: var(--on-selected);
+  font-weight: 650;
+}
+
+/* Talks, education, languages */
+.talks {
+  grid-area: ta;
+  display: flex;
+  flex-direction: column;
+  background: var(--yellow);
+  color: #0d1f19;
+}
+.talks ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+.talks strong {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.talks span {
+  font-size: 0.9rem;
+}
+.background {
+  grid-area: ba;
+}
+.background h2 {
+  margin-bottom: 0.45rem;
+}
+.background h2:not(:first-child) {
+  margin-top: 1.2rem;
+}
+.background li + li {
+  margin-top: 0.4rem;
+}
+.background strong {
+  display: block;
+}
+.background li > span,
+.background dd {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.background dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}
+
+/* Tablets and small laptops */
+@media (max-width: 78rem) {
+  main {
+    grid-template-rows: none;
+    grid-template-areas: "ab ab ab ab ab ex ex ex ex ex ex ex" "ca ca ca ca ca ca ca ca ca ca ca ca" "ta ta ta ta ba ba ba sk sk sk sk sk";
+  }
+  .tile {
+    padding: 1.1rem 1.2rem;
+  }
+  .experience {
+    padding: 1.4rem 1.6rem;
+  }
+  .identity {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+  }
+  .skills dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .skills dd {
+    margin: 0 0 0.4rem -0.45rem;
+  }
+}
+
+/* Phones: every role in full, one after another, so no timeline is needed */
+@media (max-width: 44rem) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0.6rem;
+    padding: 0.6rem 0.6rem 0;
+  }
+  .career {
+    display: none;
+  }
+  .experience {
+    padding: 1.4rem 1.2rem;
+  }
+  .panel + .panel {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--mint);
+    border-radius: 0;
+  }
+  h3,
+  #la-liga-pirenaica h3 {
+    font-size: 2.6rem;
+  }
+  .job-title {
+    margin-bottom: 0.7rem;
+    font-size: 1.2rem;
+  }
+  .work.short {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .tools {
+    padding-top: 0.9rem;
+  }
+  .side-title {
+    margin: 1.5rem -1.2rem 1.4rem;
+    padding: 0.7rem 1.2rem;
+    background: var(--yellow);
+    color: #0d1f19;
+  }
+  .talks ul {
+    display: block;
+  }
+  .talks li + li {
+    margin-top: 0.7rem;
+  }
+  footer {
+    padding: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .block span,
+  .button {
+    transition: translate 0.2s ease-out;
+  }
+  .block:hover span {
+    translate: 0 -3px;
+  }
+  .button:hover {
+    translate: 0 -1px;
+  }
+}
+
+/* The marker is only a color, which high-contrast modes remove. */
+@media (forced-colors: active) {
+  .block {
+    border: 1px solid;
+  }
+  .block[aria-selected="true"] {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* Printing the web page itself. The designed A4 version is resume.pdf. */
+@media print {
+  main {
+    display: block;
+    padding: 0;
+  }
+  .tile,
+  .talks,
+  .experience {
+    padding: 0 0 1rem;
+    background: none;
+    color: #000;
+  }
+  .career,
+  .button,
+  footer,
+  .skip {
+    display: none;
+  }
+  .identity img {
+    width: 6rem;
+  }
+  h3,
+  #la-liga-pirenaica h3 {
+    font-size: 1.5rem;
+    letter-spacing: 0;
+  }
+  h3,
+  .dates {
+    color: #000;
+  }
+  .work.short {
+    font-size: 1rem;
+  }
+  .panel,
+  li {
+    break-inside: avoid;
+  }
+  .panel {
+    margin-bottom: 1rem;
+  }
+}

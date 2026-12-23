@@ -3,19 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "clean": "rm -rf dist",
-    "copy": "mkdir -p dist && cp src/index.html dist/ && cp -R public/. dist/",
-    "build:css": "tailwindcss -i src/input.css -o dist/style.css --minify",
-    "build": "npm run clean && npm run copy && npm run build:css",
-    "dev": "npm run build && tailwindcss -i src/input.css -o dist/style.css --watch",
+    "build": "node scripts/build.js",
+    "dev": "node --watch-path=src --watch-path=public scripts/build.js",
     "lint": "biome check",
     "format": "biome format --write",
-    "generate-pdf": "npm run build && node ./scripts/generatePdf.js && npm run copy"
+    "generate-pdf": "node scripts/build.js --print && node scripts/generatePdf.js && npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
-    "@tailwindcss/cli": "^4",
-    "puppeteer": "^24.19.0",
-    "tailwindcss": "^4.3.3"
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "puppeteer": "^24.19.0"
   }
 }

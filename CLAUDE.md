@@ -5,69 +5,50 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run build          # clean, copy public/ + src/index.html into dist/, compile CSS
-npm run dev            # build once, then watch CSS (re-run build after editing HTML)
+npm run build          # generate dist/ from src/ and public/
+npm run dev            # same, and rebuild on changes
 npm run lint           # biome check
 npm run format         # biome format --write
-npm run generate-pdf   # build, render dist/ to public/resume.pdf, re-copy into dist/
+npm run generate-pdf   # render public/resume.pdf, then rebuild dist/
 ```
 
-There are no tests. Verify changes by building and opening `dist/index.html`.
+There are no tests. Verify changes by building and opening `dist/index.html`,
+and by looking at `public/resume.pdf` after regenerating it.
 
 ## Architecture
 
-A one-page static resume: hand-written HTML plus Tailwind CSS v4, compiled by the
-Tailwind CLI. There is no framework and no client-side JavaScript — the only JS in
-the repo is the Puppeteer PDF script, which never ships to the browser.
+A static resume with no framework. `scripts/build.js` feeds `src/content.js` to
+three templates, each a function that returns a string:
 
-- `src/index.html` — the entire page. All resume content lives here as plain markup.
-- `src/input.css` — Tailwind entry point: `@source` declaration, theme tokens,
-  and the handful of custom rules (`.section-headline`, `progress`).
-- `public/` — images, icons, favicon, and the generated `resume.pdf`.
-- `dist/` — build output, gitignored. Netlify publishes it (`netlify.toml`).
+- `src/page.js` → `dist/index.html`, the dashboard (`style.css`, `app.js`)
+- `src/print.js` → `dist/print.html`, only with `--print`; becomes `resume.pdf`
+- `src/markdown.js` → `dist/resume.md`, for AI agents
 
-Asset paths in the HTML are **relative** (`icons/gh.svg`, not `/icons/gh.svg`) so
-the page renders correctly over `file://`. Both the local preview and the PDF
-script depend on this — don't switch them to absolute paths.
+All resume text lives in `src/content.js`. Never put it in a template.
 
-### Screen vs print
+### Dashboard
 
-The same markup serves screen and print via Tailwind `print:` variants. Sidebar
-blocks (Personal, On the Web, Skills & Tools) are `print:hidden`, and several
-headings exist **twice** — a screen version marked `print:hidden` and a print
-version marked `hidden print:block` using `.section-headline`. When adding or
-renaming a section, update both variants and the surrounding
-`hidden print:block` `<hr>` separators.
+Every role is in the HTML. On screens wider than 44rem `app.js` turns the
+timeline links into ARIA tabs and shows one role; on phones, in print and
+without JavaScript all roles are shown. Hidden roles use `hidden="until-found"`
+so the browser's page search still finds them. That breakpoint appears in both
+`app.js` and `style.css`; keep them in sync.
 
-### Inline-block columns and whitespace
+Skills light up when a role's tool has the same letters, ignoring case and
+spaces ("Fast Api" matches "FastApi").
 
-Experience rows lay out a date/label column and a content column as two
-`lg:inline-block` siblings. Whitespace between inline-blocks **renders as a
-space**, which pushes the second column right by ~5px. The pairs are therefore
-joined with an HTML comment:
+### Motion
 
-```html
-</div><!--
---><div class="lg:inline-block lg:w-8/12 w-full">
-```
+`motion.js` holds all animation: springs sampled into CSS `linear()` easings and
+played with the Web Animations API. State changes first, then things animate
+from where they were, so clicks can interrupt. It does nothing under
+`prefers-reduced-motion`. Only `choose()` animates; `select()` must stay instant
+because `reserveHeight()` cycles through every role to measure it.
 
-Preserve that when editing those rows. It does not apply to the `Tools:` rows,
-whose second child is a block element, nor inside flex/grid containers, which
-ignore whitespace-only nodes.
+### PDF
 
-### PDF generation
+Two A4 pages. Avoid rotated text and `position: relative` around text in
+`print.css`: both scramble the order in which software reads the PDF.
 
-`scripts/generatePdf.js` renders the local `dist/index.html` over `file://` as a
-single continuous page 1400px wide. The height is **measured** from the rendered
-document under print emulation rather than hardcoded, so adding a section grows
-the page instead of clipping it. The result is committed as `public/resume.pdf`
-and linked from the footer.
-
-## Notes
-
-- Tailwind scans only what `@source "./index.html"` in `src/input.css` declares.
-  Adding another HTML file means adding another `@source`.
-- `--color-background` in the `@theme inline` block backs the `dark:to-background`
-  gradient stop in the sidebar; keep it in sync with `--background`.
-- The `prose` classes in the markup are inert — the Tailwind typography plugin is
-  not installed. They are harmless, but don't assume they style anything.
+The timeline ends at the build date, so rebuilding later moves "Now".
+Colors are defined once per stylesheet; dark mode overrides them in `style.css`.

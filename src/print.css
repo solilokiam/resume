@@ -1,0 +1,244 @@
+@import url("fonts.css");
+
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #0d1f19;
+  font:
+    450 9.8pt / 1.42 "Instrument Sans",
+    sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  break-after: avoid;
+}
+strong,
+dt {
+  font-weight: 650;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 25mm 1fr;
+  gap: 6mm;
+  align-items: end;
+}
+header img {
+  width: 25mm;
+  height: 30mm;
+  object-fit: cover;
+  object-position: 60% 20%;
+  border-radius: 2.5mm;
+}
+h1 {
+  font-size: 27pt;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.role {
+  margin: 1.5mm 0 2.5mm;
+  font-size: 13pt;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #004b39;
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5mm;
+  font-weight: 600;
+}
+.profile {
+  margin-top: 4mm;
+  font-size: 10.2pt;
+}
+.profile p + p {
+  margin-top: 1mm;
+}
+
+.timeline {
+  margin-top: 5mm;
+  font-size: 8pt;
+  font-weight: 650;
+}
+.labels,
+.blocks {
+  display: flex;
+}
+.labels span {
+  flex: none;
+  white-space: nowrap;
+}
+/* Too small for its name, so the name extends to the left. */
+.labels .narrow {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1.5mm;
+}
+.blocks {
+  height: 7mm;
+  margin-top: 0.6mm;
+}
+.blocks b {
+  flex: none;
+  border-right: 0.6mm solid #fff;
+  border-radius: 1mm;
+  background: #c3d6ca;
+}
+.blocks .current {
+  border-right: 0;
+  background: #004b39;
+}
+.side {
+  display: flex;
+  align-items: center;
+  margin-top: 0.8mm;
+}
+.side span {
+  padding-right: 2mm;
+  text-align: right;
+}
+.side b {
+  height: 3.4mm;
+  border-radius: 0.8mm;
+  background: #ffd23f;
+}
+.years {
+  display: flex;
+  margin-top: 0.5mm;
+  overflow: hidden;
+  font-weight: 450;
+  color: #4a5c54;
+}
+.years > * {
+  flex: none;
+}
+
+h2 {
+  margin: 5mm 0 2mm;
+  font-size: 13pt;
+  line-height: 1.2;
+  font-weight: 750;
+}
+article {
+  display: grid;
+  grid-template-columns: 40mm 1fr;
+  gap: 5mm;
+  break-inside: avoid;
+}
+.row {
+  padding: 2.6mm 0;
+  border-top: 0.3mm solid #c3d6ca;
+}
+.featured {
+  margin-bottom: 1.5mm;
+  padding: 4mm 4.5mm;
+  border-radius: 2.5mm;
+  background: #004b39;
+  color: #fff;
+  grid-template-columns: 35.5mm 1fr;
+}
+h3 {
+  font-size: 13pt;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.featured h3 {
+  font-size: 25pt;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #b5f2cd;
+}
+.job-title {
+  margin-top: 0.7mm;
+  font-weight: 650;
+}
+.dates {
+  color: #4a5c54;
+}
+.featured .dates,
+.featured .tools {
+  color: #b5f2cd;
+}
+.work li + li {
+  margin-top: 0.8mm;
+}
+.row .bullets li {
+  padding-left: 3mm;
+  text-indent: -3mm;
+}
+.row .bullets li::before {
+  content: "";
+  display: inline-block;
+  width: 1.2mm;
+  height: 1.2mm;
+  margin-right: 1.8mm;
+  vertical-align: 0.35mm;
+  border-radius: 0.3mm;
+  background: #004b39;
+}
+.tools {
+  margin-top: 1.2mm;
+  font-weight: 650;
+  color: #004b39;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3mm;
+  margin-top: 5mm;
+  break-inside: avoid;
+}
+.tiles > * {
+  padding: 4mm;
+  border-radius: 2.5mm;
+  background: #edf2ee;
+}
+.tiles > .talks {
+  background: #ffd23f;
+}
+.tiles h2 {
+  margin: 0 0 1.5mm;
+  font-size: 11.5pt;
+}
+.tiles li + li,
+.tiles dd + dt {
+  margin-top: 1.4mm;
+}
+.languages {
+  margin-top: 4mm;
+}
+.languages li + li {
+  margin-top: 0;
+}

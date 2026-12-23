@@ -25,7 +25,7 @@ module.exports = {
     ],
   ],
   profile: [
-    "Engineering Manager who still builds. 16 years across startups and high-traffic products, from sites with 7.5M daily users to an AI software factory that takes a task from context to production. Hiring manager and conference speaker.",
+    "Engineering Manager who still builds. Over 20 years of experience across startups and high-traffic products, from sites with 7.5M daily users to an AI software factory that takes a task from context to production. Hiring manager and conference speaker.",
   ],
   jobs: [
     role(

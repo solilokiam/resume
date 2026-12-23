@@ -141,3 +141,10 @@ addEventListener("afterprint", update);
 update();
 window.motion.arrive(tiles);
 document.fonts.ready.then(reserveHeight);
+
+// Switching language keeps the role you were reading: ids are the same in all.
+for (const link of document.querySelectorAll(".switcher a")) {
+  link.addEventListener("click", () => {
+    link.hash = location.hash;
+  });
+}

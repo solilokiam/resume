@@ -5,10 +5,14 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/resume.md",
+      "source": "/(.*)resume.md",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     }
-  ]
+  ],
+  "trailingSlash": true
 }

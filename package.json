@@ -6,7 +6,8 @@
     "build": "node scripts/build.js",
     "dev": "node --watch-path=src --watch-path=public scripts/build.js",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "generate-pdf": "node scripts/build.js --print && node scripts/generatePdf.js && npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",

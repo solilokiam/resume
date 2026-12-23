@@ -1,14 +1,20 @@
 // Helpers shared by the page, print and Markdown templates.
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-
 const escapeHtml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-const dateText = (date) =>
-  date ? `${MONTHS[Number(date.slice(5)) - 1]} ${date.slice(0, 4)}` : "Now";
+const dateText = (date, labels) =>
+  date
+    ? `${labels.months.split(" ")[Number(date.slice(5)) - 1]} ${date.slice(0, 4)}`
+    : labels.now;
 
-const dateHtml = (date) =>
-  date ? `<time datetime="${date}">${dateText(date)}</time>` : "Now";
+const dateHtml = (date, labels) =>
+  date
+    ? `<time datetime="${date}">${dateText(date, labels)}</time>`
+    : labels.now;
+
+// Marks text that is not in the page's language, so screen readers switch voice.
+const langAttr = (lang, pageLang) =>
+  lang === pageLang ? "" : ` lang="${lang}"`;
 
 const monthIndex = (date) =>
   Number(date.slice(0, 4)) * 12 + Number(date.slice(5)) - 1;
@@ -42,4 +48,4 @@ function timeline(jobs, side) {
   };
 }
 
-module.exports = { escapeHtml, dateText, dateHtml, timeline };
+module.exports = { escapeHtml, dateText, dateHtml, langAttr, timeline };

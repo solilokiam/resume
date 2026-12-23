@@ -171,15 +171,11 @@ h1 {
   color: var(--accent);
 }
 .bio {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
 }
 .bio p + p {
   margin-top: 0.5rem;
-}
-.personal {
-  margin-top: 0.7rem;
-  font-size: 0.95rem;
-  color: var(--muted);
 }
 .links {
   display: flex;

@@ -2,7 +2,7 @@
 // on wide screens. Without JavaScript the timeline is a list of links.
 const { escapeHtml, dateHtml, timeline } = require("./format.js");
 
-// Matches "Fast Api" in a role with "FastApi" in the skills list.
+// Matches "Fast Api" in a role with "FastAPI" in the skills list.
 const toolKey = (tool) => tool.toLowerCase().replace(/[^a-z]/g, "");
 
 const panel = (role) => `
@@ -64,7 +64,6 @@ module.exports = (c) => {
     <div><h1>${escapeHtml(c.name)}</h1><p class="role">${escapeHtml(c.role)}</p></div>
   </div>
   <div class="bio">${c.profile.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</div>
-  <p class="personal">${c.personal.map(escapeHtml).join(". ")}</p>
   <ul class="links">
     <li>${escapeHtml(c.place)}</li>
     ${c.links.map(([name, url]) => `<li><a href="${url}">${name}</a></li>`).join("")}
@@ -90,7 +89,7 @@ module.exports = (c) => {
 </section>
 <section class="tile talks" aria-labelledby="talks-title">
   <h2 id="talks-title">Talks</h2>
-  <ul>${c.talks.map(([event, title]) => `<li><strong>${escapeHtml(title)}</strong> <span>${escapeHtml(event)}</span></li>`).join("")}</ul>
+  <ul>${c.talks.map(([event, title, url]) => `<li><strong>${url ? `<a href="${url}">${escapeHtml(title)}</a>` : escapeHtml(title)}</strong> <span>${escapeHtml(event)}</span></li>`).join("")}</ul>
 </section>
 <section class="tile background" aria-labelledby="education-title">
   <h2 id="education-title">Education</h2>
